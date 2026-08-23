@@ -6,7 +6,7 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: [true,"Email is required for creating a user."],
         trim: true,
-        lowerCase: true,
+        lowercase: true,
         match:  [
             /^\s*[\w\-\.]+@([\w\-]+\.)+[\w\-]{2,4}\s*$/,
             'Please fill a valid email address'
