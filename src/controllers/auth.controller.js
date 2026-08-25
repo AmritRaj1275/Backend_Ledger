@@ -1,5 +1,6 @@
 const userModel = require('../models/user.model')
 const jwt = require('jsonwebtoken')
+const emailService = require('../services/email.service')
 
 
 /* 
@@ -8,7 +9,6 @@ const jwt = require('jsonwebtoken')
 */
  async function userRegisterController(req, res) {
     const { email,password,name } = req.body
-    
 
     const isExists = await userModel.findOne({
         email: email
@@ -37,6 +37,8 @@ const jwt = require('jsonwebtoken')
         },
         token
     })
+
+    await emailService.sendRegistrationEmail(user.email, user.name)
 }
 
 /* 
