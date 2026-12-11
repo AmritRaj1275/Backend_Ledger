@@ -8,7 +8,7 @@ const router = express.Router()
  * - create a new account
  * - Protected Route
  */
-
+router.post('/',authMiddleware.authMiddleware)
 
 
 module.exports=router
