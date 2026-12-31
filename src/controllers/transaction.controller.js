@@ -74,4 +74,15 @@ async function createTransaction(req,res){
         })
     }
 
+    /**
+     * 4.Derive sender balance from ledger
+     */
+    const balance = await fromUserAccount.getBalance()
+
+    if(balance < amount){
+         return res.status(400).json({
+            message: `Insufficient Balance. Current balance is ${balance}.Requested amount is ${amount}`
+         })
+    }
+
 }
