@@ -91,11 +91,13 @@ async function userLogoutController(req,res){
             message:"Token not found"
         })
     }
-    res.cookie("token","")
+    
 
     await tokenBlacklistModel.create({
         token:token
     })
+
+    res.clearCookie("token")
 
     res.status(200).json({
         message:"User Logged Out Successfully"
